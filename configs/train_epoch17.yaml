@@ -1,0 +1,53 @@
+# Training & fine-tuning hyperparameters for the TouchAnything v2 8-source joint model.
+seed: 42
+precision: fp32
+allow_tf32: false
+
+model_config: configs/model_epoch17.yaml
+
+data:
+  sequence_length: 8
+  image_size: [224, 224]
+  roi_expansion: 1.8
+  roi_min_points: 4
+  surface_region: full_hand  # palmar404 (404 vertices)
+  train_sources:
+    - arctic
+    - dexycb
+    - opentouch
+    - pressurevision
+    - hrdexdb
+    - hot3d
+    - touchscale
+    - egotouch
+  intensity_sources:
+    - pressurevision
+    - opentouch
+    - egotouch
+    - touchscale
+  source_loss_mass:
+    arctic: 0.125
+    dexycb: 0.125
+    opentouch: 0.125
+    pressurevision: 0.125
+    hrdexdb: 0.125
+    hot3d: 0.125
+    touchscale: 0.125
+    egotouch: 0.125
+
+loss:
+  contact_pos_weight: 5.0
+  intensity_smooth_l1_beta: 0.1
+  intensity_weight: 1.0
+
+optim:
+  epochs: 3
+  batch_size_per_gpu: 16
+  num_workers: 4
+  learning_rate: 3.0e-5
+  weight_decay: 0.05
+  grad_clip_norm: 1.0
+  pose_dropout_prob: 0.5
+  dino_trainable_blocks: [10, 11]
+  fast_geodesic_bias: true
+  contact_threshold: 0.5

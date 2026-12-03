@@ -1,0 +1,18 @@
+# Copy this file to configs/paths.yaml and point each field to your local assets.
+# Every path can also be overridden via CLI flags or TACTILE_* environment variables.
+
+checkpoint: checkpoints/tactile_epoch17_weights.safetensors
+mano_right_lbs: assets/mano/MANO_RIGHT_lbs.npz
+palmar_masks: assets/masks/palmar404_masks.npz
+
+# Required for fresh training or loading the DINOv3 architecture code.
+dinov3_repo: third_party/dinov3
+dinov3_weights: checkpoints/dinov3_vitb16_pretrain_lvd1689m-73cec8be.pth
+
+# Optional: only required if running raw-video WiLoR hand pose estimation.
+wilor_repo: third_party/WiLoR
+wilor_checkpoint: third_party/WiLoR/pretrained_models/wilor_final.ckpt
+wilor_model_config: third_party/WiLoR/pretrained_models/model_config.yaml
+wilor_detector: third_party/WiLoR/pretrained_models/detector.pt
+wilor_mano_dir: assets/mano
+wilor_python: python

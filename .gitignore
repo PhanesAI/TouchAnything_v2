@@ -1,0 +1,31 @@
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Local user configuration & runtime outputs
+configs/paths.yaml
+outputs/
+runs/
+runtime/
+*.log
+
+# Large weights & third-party/license-restricted assets (never commit)
+checkpoints/*.pt
+checkpoints/*.pth
+checkpoints/*.ckpt
+checkpoints/*.safetensors
+assets/mano/
+third_party/
+sources/
+datasets/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
