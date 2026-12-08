@@ -3,20 +3,22 @@
 ## 1. Benchmark Datasets Used by Epoch17
 
 ### Training Sources (8 sources, equal contact loss mass `1/8` each)
-| Source | Contact Supervision | Relative Intensity (`[0, 1]`) | Notes |
-| :--- | :---: | :---: | :--- |
-| ARCTIC | Yes | No | Bimanual articulated object manipulation |
-| DexYCB | Yes | No | Tabletop grasp sequences |
-| HOT3D | Yes | No | Egocentric multi-object interactions |
-| HRDexDB | Yes | No | High-resolution dexterous manipulation |
-| OpenTouch | Yes | Yes (1/4 mass) | Tactile sensor glove, TRAIN-only P99 normalized |
-| PressureVisionDB (PVDB) | Yes | Yes (1/4 mass) | Vision-based tactile pressure, TRAIN-only P99 normalized |
-| TouchScale | Yes | Yes (1/4 mass) | Tactile glove, TRAIN-only P99 normalized |
-| EgoTouch | Yes | Yes (1/4 mass) | Egocentric tactile glove, TRAIN-only P99 normalized |
+| Source | Official Link | Contact Supervision | Relative Intensity (`[0, 1]`) | Notes / Upstream Terms |
+| :--- | :--- | :---: | :---: | :--- |
+| ARCTIC | [zc-alexfan/arctic](https://github.com/zc-alexfan/arctic) | Yes | No | Bimanual articulated object manipulation (upstream research license) |
+| DexYCB | [dex-ycb.github.io](https://dex-ycb.github.io/) | Yes | No | Tabletop grasp sequences (CC BY-NC 4.0) |
+| HOT3D | [facebookresearch/hot3d](https://github.com/facebookresearch/hot3d) | Yes | No | Egocentric multi-object interactions (Meta HOT3D license) |
+| HRDexDB | [snuvclab/HRDexDB](https://github.com/snuvclab/HRDexDB) | Yes | No | High-resolution dexterous manipulation (upstream research license) |
+| OpenTouch | [opentouch-tactile.github.io](https://opentouch-tactile.github.io/) | Yes | Yes (1/4 mass) | Tactile sensor glove, TRAIN-only P99 normalized (upstream license) |
+| PressureVisionDB (PVDB) | [facebookresearch/PressureVision](https://github.com/facebookresearch/PressureVision) | Yes | Yes (1/4 mass) | Vision-based tactile pressure, TRAIN-only P99 normalized (CC BY-NC 4.0) |
+| TouchScale | [phai-lab/touchscale](https://github.com/phai-lab/touchscale) | Yes | Yes (1/4 mass) | Tactile glove, TRAIN-only P99 normalized (upstream license) |
+| EgoTouch | [zhenyuxie-zhzh/EgoTouch_hdf5](https://huggingface.co/datasets/zhenyuxie-zhzh/EgoTouch_hdf5) | Yes | Yes (1/4 mass) | Egocentric tactile glove, TRAIN-only P99 normalized (upstream license) |
 
 ### Unseen Out-of-Distribution (OOD) Benchmarks (Held Out from Training)
-- **H2O**
-- **OakInk2**
+- **H2O**: [taeinkwon/h2odataset](https://github.com/taeinkwon/h2odataset) (upstream research license)
+- **OakInk2**: [oakink/OakInk2](https://github.com/oakink/OakInk2) (upstream research license)
+
+> Each dataset must be obtained directly from its official release page and used in accordance with its respective upstream license.
 
 ### Supervision Policy
 - **Surface scope**: `palmar404` (`278` finger + `126` palm vertices; dorsal and wrist rim excluded).

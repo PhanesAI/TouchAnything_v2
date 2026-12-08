@@ -20,6 +20,11 @@ dependencies = [
     "tqdm>=4.66",
 ]
 
+[project.urls]
+Repository = "https://github.com/PhanesAI/TouchAnything_v2"
+Weights = "https://huggingface.co/PHANES-AI/TouchAnything-v2"
+TouchWAM = "https://github.com/PhanesAI/TouchWAM"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",

@@ -35,15 +35,16 @@ git clone https://github.com/facebookresearch/dinov3.git third_party/dinov3
 
 ## 3. TouchAnything v2 Pretrained Weights (Hugging Face Hub)
 
-Pretrained weights (`tactile_epoch17_weights.safetensors`, ~334 MB FP32, weights-only, zero MANO mesh buffers) will be published on **Hugging Face Hub** *(link coming soon)*.
+Pretrained weights (`tactile_epoch17_weights.safetensors`, ~334 MB FP32, weights-only, zero MANO mesh buffers) are hosted at [`PHANES-AI/TouchAnything-v2`](https://huggingface.co/PHANES-AI/TouchAnything-v2) ([TouchAnything v2 Collection](https://huggingface.co/collections/PHANES-AI/touchanything-v2-6b17ed130cc3ba9e202b8e1a)).
 
-Download the `.safetensors` file into:
+Download the weights, metadata, and canonical config into `checkpoints/`:
 
-```text
-checkpoints/tactile_epoch17_weights.safetensors
+```bash
+pip install -U "huggingface_hub[cli]"
+hf download PHANES-AI/TouchAnything-v2 --local-dir checkpoints/
 ```
 
-and verify your setup with:
+This places `checkpoints/tactile_epoch17_weights.safetensors` (along with `tactile_epoch17_weights.metadata.json` and `model_epoch17.yaml`) in the expected default path. Then verify your setup with:
 
 ```bash
 python scripts/check_install.py

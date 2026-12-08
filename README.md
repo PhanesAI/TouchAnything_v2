@@ -1,6 +1,16 @@
-# TouchAnything v2
+<h1 align="center">TouchAnything v2</h1>
 
-Clean, self-contained PyTorch implementation of **TouchAnything v2** for video-to-hand tactile contact and relative intensity prediction on the **MANO palmar surface (404 vertices)**.
+<p align="center"><strong>Video-to-Hand Tactile Contact &amp; Relative Intensity Prediction on the MANO Palmar Surface</strong></p>
+
+<p align="center">
+  <a href="https://huggingface.co/collections/PHANES-AI/touchanything-v2-6b17ed130cc3ba9e202b8e1a"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Weights-TouchAnything%20v2-FFD21E.svg" alt="Hugging Face Collection"></a>
+  <a href="https://github.com/PhanesAI/TouchWAM"><img src="https://img.shields.io/badge/Companion-TouchWAM-24292F.svg?logo=github&logoColor=white" alt="TouchWAM Repository"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code%20License-MIT-blue.svg" alt="Code License: MIT"></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/PyTorch-2.4%2B-EE4C2C.svg?logo=pytorch&logoColor=white" alt="PyTorch 2.4+">
+</p>
+
+Clean, self-contained PyTorch implementation of **TouchAnything v2** for video-to-hand tactile contact and relative intensity prediction on the **MANO palmar surface (404 vertices)** (companion model to **[TouchWAM](https://github.com/PhanesAI/TouchWAM)**).
 
 > **Prediction Contract**
 > - **Binary Contact Probability** (`[0, 1]`, threshold `0.5`) across 404 palmar MANO vertices (`278` finger + `126` palm; dorsal and wrist rim excluded).
@@ -47,6 +57,9 @@ conda activate touchanything
 # Install PyTorch matching your CUDA version (tested on PyTorch 2.6 + CUDA 12.4)
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
 
+git clone https://github.com/PhanesAI/TouchAnything_v2.git
+cd TouchAnything_v2
+
 # Install this package
 pip install -e ".[dev]"
 ```
@@ -61,7 +74,11 @@ Because of model size and third-party licensing (especially MANO's non-redistrib
 
 1. **MANO (`MANO_RIGHT.pkl`)** → run `python scripts/prepare_mano.py --mano-pkl /path/to/MANO_RIGHT.pkl --output assets/mano/MANO_RIGHT_lbs.npz`.
 2. **DINOv3 Repo** → clone `https://github.com/facebookresearch/dinov3` into `third_party/dinov3` (for inference, pretrained DINOv3 weights are **not** required because the TouchAnything v2 checkpoint already stores all backbone weights).
-3. **TouchAnything v2 Weights** → hosted on **Hugging Face Hub** *(link coming soon)*; place `tactile_epoch17_weights.safetensors` (~334 MB FP32, zero MANO buffers) into `checkpoints/`.
+3. **TouchAnything v2 Weights** → download from [`PHANES-AI/TouchAnything-v2`](https://huggingface.co/PHANES-AI/TouchAnything-v2) ([HF Collection](https://huggingface.co/collections/PHANES-AI/touchanything-v2-6b17ed130cc3ba9e202b8e1a)) into `checkpoints/` (`tactile_epoch17_weights.safetensors`, ~334 MB FP32, zero MANO buffers):
+   ```bash
+   pip install -U "huggingface_hub[cli]"
+   hf download PHANES-AI/TouchAnything-v2 --local-dir checkpoints/
+   ```
 4. *(Optional)* **WiLoR** → install in a separate `wilor` environment only if you want raw-video 3D hand pose estimation (`scripts/infer_video.py` without `--mano-jsonl`).
 
 Copy and edit the portable path config:
@@ -126,7 +143,7 @@ python scripts/evaluate.py \
 ### Fine-Tune or Train (Single-GPU or DDP)
 
 ```bash
-# 2-step synthetic smoke test (verifies gradients, fast geodesic backward, and DINO frozen prefix)
+# 2-step synthetic smoke test (verifies gradients, fast geodesic backward, and DINO frozen prefix; add --device cpu on CPU-only machines)
 python scripts/train.py --smoke-test --mode finetune --output outputs/smoke_run
 
 # Multi-GPU DDP fine-tuning
@@ -169,4 +186,4 @@ pytest tests/test_model_forward.py
 
 ## License
 
-Code and boolean masks in this repository are released under the [MIT License](LICENSE). Third-party components (MANO, DINOv3, WiLoR, datasets) remain subject to their respective licenses — see [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
+Code and boolean masks in this repository are released under the [MIT License](LICENSE). Pretrained weights on [Hugging Face](https://huggingface.co/PHANES-AI/TouchAnything-v2) derive from Meta's DINOv3 and remain subject to the DINOv3 License and MANO license terms; third-party components (MANO, DINOv3, WiLoR, datasets) remain subject to their respective licenses — see [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
